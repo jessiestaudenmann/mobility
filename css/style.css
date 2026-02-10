@@ -1,0 +1,211 @@
+/* css/style.css */
+
+/* ===== Import Google Font ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ===== CSS Variables ===== */
+:root {
+    --font-family: 'Inter', sans-serif;
+
+    --color-bg: #f0f2f5;
+    --color-card: #ffffff;
+    --color-primary: #5c6ac4;
+    --color-primary-light: #7484f2;
+    --color-primary-dark: #4a55a0;
+    --color-text: #333333;
+    --color-text-light: #666666;
+    --color-shadow: rgba(0, 0, 0, 0.1);
+    --transition-speed: 0.3s;
+}
+
+/* ===== Global Reset & Base ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1rem;
+    line-height: 1.5;
+}
+
+/* ===== Page Sections ===== */
+.page {
+    display: none;
+    max-width: 500px;
+    width: 100%;
+    background-color: var(--color-card);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px var(--color-shadow);
+    padding: 2rem;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity var(--transition-speed) ease-out,
+    transform var(--transition-speed) ease-out;
+}
+
+.page.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== Headings ===== */
+h1 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--color-primary-dark);
+}
+
+/* ===== Paragraphs ===== */
+p {
+    font-size: 1rem;
+    color: var(--color-text-light);
+    margin-bottom: 1.5rem;
+}
+
+/* ===== Buttons ===== */
+button {
+    font-family: var(--font-family);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    transition: background var(--transition-speed) ease, transform var(--transition-speed) ease;
+    box-shadow: 0 4px 12px var(--color-shadow);
+}
+
+button:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ===== Video & Canvas ===== */
+video.input_video,
+canvas.output_canvas {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 2px 8px var(--color-shadow);
+    background-color: #000;
+}
+
+/* ===== Live Angle Display ===== */
+#live-angle {
+    background-color: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    color: var(--color-primary-dark);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+#live-angle table {
+  margin: 1em auto;
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 320px;
+}
+
+#live-angle td {
+  padding: 0.4em 0.8em;
+  font-size: 1.1em;
+}
+
+#live-angle td:first-child {
+  text-align: left;
+  font-weight: 500;
+  width: 70%;
+}
+
+#live-angle td:last-child {
+  text-align: right;
+  font-family: monospace;
+  width: 30%;
+}
+
+/* ===== Results List ===== */
+#results-list {
+    text-align: left;
+}
+
+#results-list p {
+    background-color: #f9f9ff;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    border-left: 4px solid var(--color-primary);
+    border-radius: 4px;
+    color: var(--color-text);
+    font-weight: 500;
+}
+
+/* Agrandir juste le score global (dernier <p> de #results-list) */
+#results-list > p:last-of-type {
+    font-size: 1.75rem;           /* taille plus grande */
+    font-weight: 700;             /* plus visible */
+    color: var(--color-primary);  /* ou var(--color-primary-dark) */
+    margin-top: 0.5rem;           /* un peu d’air au-dessus */
+}
+
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+    .page {
+        padding: 1.5rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+.input_video {
+    display: none;
+}
+
+.logo {
+    display: block;
+    margin: 0.5rem auto;   /* 0.5rem en haut et en bas, centré horizontalement */
+    max-width: 320px;
+    width: 100%;
+    height: auto;
+}
+
+

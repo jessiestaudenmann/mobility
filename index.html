@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>Campus Motion — Test de mobilité</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- MediaPipe Pose -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5/pose.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.1/drawing_utils.js" crossorigin="anonymous"></script>
+
+    <!-- Votre script JS -->
+    <script src="./js/script.js" defer></script>
+</head>
+
+<body>
+    <!-- Page 1 : Démarrage -->
+    <section id="start-page" class="page active">
+        <img src="./assets/logo-campus-motion.png" alt="Campus Motion" class="logo">
+        <h1>Test de mobilité</h1>
+        <p>Bienvenue ! Clique sur “Démarrer” pour lancer le test.</p>
+        <button id="go-to-test">Démarrer le test</button>
+    </section>
+
+    <!-- Page 2 : Test en cours -->
+    <section id="test-page" class="page">
+        <h1>Positionne-toi devant la caméra</h1>
+        <video class="input_video" autoplay muted playsinline></video>
+        <canvas class="output_canvas" width="640" height="480"></canvas>
+        <div id="live-angle"></div>
+        <button id="switch-camera">Changer caméra</button>
+        <button id="stop-test">Continuer</button>
+    </section>
+
+    <!-- Page 3 : Résultats -->
+    <section id="results-page" class="page">
+        <img src="./assets/logo-campus-motion.png" alt="Campus Motion" class="logo">
+        <h1>Résultats du test</h1>
+        <div id="results-list">
+            <!-- Les résultats seront injectés ici -->
+        </div>
+        <button id="restart">Refaire le test</button>
+        <button id="download-results">Télécharger les résultats</button>
+    </section>
+</body>
+
+</html>
